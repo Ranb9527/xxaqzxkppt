@@ -1,0 +1,135 @@
+.tab-btn {
+  font-weight: bold;
+  /* 初始样式，如默认灰色 */
+  background-color: #eee;
+  color: #333;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  color: red;
+}
+
+.footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 2rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.login-container {
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0;
+}
+
+.login-box {
+  /* background-color: #fff; */
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  /* backdrop-filter: blur(10px); */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  /* box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); */
+  overflow: hidden;
+}
+
+.tab-header {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(97, 10, 10, 0.2);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 1rem;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: hsl(0, 0%, 0%);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-panel {
+  display: none;
+  padding: 2rem;
+}
+
+.form-panel.active {
+  display: block;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  color: #0e0000;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.8rem;
+  background: rgba(139, 116, 116, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #636060;
+}
+
+.input-group input::placeholder {
+  color: #636060;
+}
+
+.forgot {
+  margin-left: auto;
+  color: #646cff;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.8rem;
+  background: linear-gradient(90deg, #646cff, #ff6b6b);
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .nav-menu {
+    gap: 1rem;
+  }
+
+  .login-box {
+    max-width: 90%;
+  }
+}

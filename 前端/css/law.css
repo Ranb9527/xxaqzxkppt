@@ -1,0 +1,296 @@
+/* 改进后的Banner样式 */
+.banner {
+    background: linear-gradient(135deg, #074b8e 0%, #5199e2 100%);
+    padding: 40px 40px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+}
+
+.banner h1 {
+    /* font-family: 'Inter', sans-serif; */
+    font-size: 32px;
+    margin-bottom: 15px;
+    /* font-weight: 600; */
+}
+
+.banner .subtitle {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 700px;
+}
+
+/* 改进后的最新法律法规部分 */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 24px;
+    color: #333;
+    position: relative;
+    padding-left: 15px;
+}
+
+.section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 4px;
+    background-color: #0066cc;
+    border-radius: 2px;
+}
+
+.view-all {
+    color: #0066cc;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+.law-items-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.law-item {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.law-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.law-meta {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.category-badge {
+    background-color: #e6f0ff;
+    color: #0066cc;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.date {
+    color: #666;
+    font-size: 13px;
+}
+
+.law-item h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.law-item h3 a {
+    color: #333;
+    transition: color 0.2s;
+}
+
+.law-item h3 a:hover {
+    color: #0066cc;
+}
+
+.law-excerpt {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.law-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.read-time {
+    color: #999;
+    font-size: 12px;
+}
+
+.read-more {
+    color: #0066cc;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* 主要内容布局 */
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.sidebar {
+    width: 280px;
+}
+
+/* 法律分类卡片 */
+.law-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.category-card {
+    background-color: #f5f9ff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.category-card h3 {
+    color: #0066cc;
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 法律列表 */
+.law-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.law-meta {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+.law-meta .category {
+    color: #0066cc;
+    margin-right: 15px;
+}
+
+.law-item h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.law-item h3 a:hover {
+    color: #0066cc;
+}
+
+.law-item p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 侧边栏样式 */
+.sidebar-section {
+    margin-bottom: 30px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.sidebar-title {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.sidebar-list li {
+    margin-bottom: 12px;
+}
+
+.sidebar-list li a {
+    font-size: 14px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.sidebar-list li a:hover {
+    color: #0066cc;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        margin-top: 30px;
+    }
+    
+    .law-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        flex-wrap: wrap;
+    }
+    
+    .search-box {
+        order: 3;
+        width: 100%;
+        margin: 15px 0 0;
+    }
+    
+    .search-box input {
+        width: calc(100% - 50px);
+    }
+    
+    .law-categories {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安慧云</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/header.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="./image/logo.jpg" alt="安慧云logo">
+            <span>安慧云</span>
+        </div>
+        <div class="nav">
+            <a href="#" style="color: rgb(59, 59, 197);"><b>首页</b></a>
+            <a href="./science.html">科普</a>
+            <a href="law.html">法律库</a>
+            <a href="assessment-tool.html">评估工具</a>
+            <a href="login.html" id="log">登录/注册</a>
+        </div>
+        <!-- 弹窗结构 -->
+    <div class="popup-overlay" id="login-popup">
+        <div class="popup-container">
+            <button class="close-btn">&times;</button>
+            <!-- 用于加载login.html内容的iframe -->
+            <iframe id="login-content" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const loginLink = document.getElementById('log');
+        const popupOverlay = document.getElementById('login-popup');
+        const closeBtn = document.querySelector('.close-btn');
+        const loginFrame = document.getElementById('login-content');
+        
+        // 点击登录/注册链接
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault(); // 阻止默认跳转
+            // 设置iframe的src为登录页面
+            loginFrame.src = this.getAttribute('href');
+            // 显示弹窗
+            popupOverlay.style.display = 'flex';
+            // 禁止背景滚动
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // 关闭按钮
+        closeBtn.addEventListener('click', closePopup);
+        
+        // 点击遮罩层关闭弹窗
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popupOverlay.style.display === 'flex') {
+                closePopup();
+            }
+        });
+        
+        // 关闭弹窗的函数
+        function closePopup() {
+            popupOverlay.style.display = 'none';
+            // 清空iframe内容，防止再次打开显示旧内容
+            loginFrame.src = '';
+            // 恢复背景滚动
+            document.body.style.overflow = '';
+        }
+    </script>
+        <div class="search">
+            <input type="text" placeholder="搜索">
+            <a class="search-button">
+                <i class="fa fa-search"></i>
+            </a>
+        </div>
+    </div>
+    <div class='banner'>
+        <div class="banner-item">
+            <img src="./image/1.png">
+            <p>2025年网络安全行业预测</p>
+        </div>
+        <div class="banner-item">
+            <img src="./image/2.png">
+            <p>2024北京网络安全大会</p>
+        </div>
+    </div>
+    <div class="content">
+        <div class="news-item">
+            <img src="./image/3.png" alt="使用AI需警惕！主流开源大模型暗藏内容安全风险">
+            <div class="news-text">
+                <h3>使用AI需警惕！主流开源大模型暗藏内容安全风险</h3>
+                <p>评测结果显示，尽管部分模型在特定指标上表现优异，但整体上仍存在显著的内容安全问题，尤其是...</p>
+            </div>
+        </div>
+        <div class="news-item">
+            <img src="./image/4.png" alt="网信办发布数据出境安全管理政策问答（2025年4月）">
+            <div class="news-text">
+                <h3>网信办发布数据出境安全管理政策问答（2025年4月）</h3>
+                <p>指导和帮助数据处理者高效合规开展数据出境活动。</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar" class="container">
+      <h4>相关推荐</h4>
+      <ul>
+        <li><a href="#">平台公告</a></li>
+        <li><a href="#">新闻资讯</a></li>
+        <li><a href="#">资源推荐</a></li>
+        <li><a href="#">风险评估</a></li>
+        <li><a href="#">技术前沿</a></li>
+        <li><a href="#">安全实践</a></li>
+        <li><a href="#">产业研究</a></li>
+        <li><a href="#">个性咨询</a></li>
+      </ul>
+    </div>
+    <div class="footer">
+        <a href="#">关于我们</a>
+        <a href="#">联系我们</a>
+        <a href="#">用户协议</a>
+        <a href="#">隐私政策</a>
+        <p>安慧云 @2025 *ICP备*******号**</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律库 - 安慧云</title>
+    <link rel="stylesheet" href="./css/law.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<body>
+    
+    <div class="header">
+        <div class="logo">
+            <img src="./image/logo.jpg" alt="安慧云logo">
+            <span>安慧云</span>
+        </div>
+        <div class="nav">
+            <a href="index.html">首页</a>
+            <a href="./science.html">科普</a>
+            <a href="#" style="color: rgb(59, 59, 197);"><b>法律库</b></a>
+            <a href="assessment-tool.html">评估工具</a>
+            <a href="login.html" id="log">登录/注册</a>
+        </div>
+        <!-- 弹窗结构 -->
+    <div class="popup-overlay" id="login-popup">
+        <div class="popup-container">
+            <button class="close-btn">&times;</button>
+            <!-- 用于加载login.html内容的iframe -->
+            <iframe id="login-content" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const loginLink = document.getElementById('log');
+        const popupOverlay = document.getElementById('login-popup');
+        const closeBtn = document.querySelector('.close-btn');
+        const loginFrame = document.getElementById('login-content');
+        
+        // 点击登录/注册链接
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault(); // 阻止默认跳转
+            // 设置iframe的src为登录页面
+            loginFrame.src = this.getAttribute('href');
+            // 显示弹窗
+            popupOverlay.style.display = 'flex';
+            // 禁止背景滚动
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // 关闭按钮
+        closeBtn.addEventListener('click', closePopup);
+        
+        // 点击遮罩层关闭弹窗
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popupOverlay.style.display === 'flex') {
+                closePopup();
+            }
+        });
+        
+        // 关闭弹窗的函数
+        function closePopup() {
+            popupOverlay.style.display = 'none';
+            // 清空iframe内容，防止再次打开显示旧内容
+            loginFrame.src = '';
+            // 恢复背景滚动
+            document.body.style.overflow = '';
+        }
+    </script>
+        <div class="search">
+            <input type="text" placeholder="搜索">
+            <a class="search-button">
+                <i class="fa fa-search"></i>
+            </a>
+        </div>
+    </div>
+<br>
+    <main class="main container">
+        <div class="content-wrapper">
+            <div class="main-content">
+                <section class="banner">
+                    <div class="banner-content">
+                        <h1>信息安全法律法规数据库</h1>
+                        <p class="subtitle">为大学生提供全面、准确的信息安全相关法律法规查询服务</p>
+                    </div>
+                </section>
+
+                <section class="law-categories">
+                    <div class="category-card">
+                        <div class="category-icon">📜</div>
+                        <h3>国家法律</h3>
+                        <p>《网络安全法》《数据安全法》等国家层面法律法规</p>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">🏛️</div>
+                        <h3>行政法规</h3>
+                        <p>国务院及各部委发布的信息安全相关行政法规</p>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">📝</div>
+                        <h3>行业标准</h3>
+                        <p>信息安全技术标准、行业规范等</p>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">🎓</div>
+                        <h3>校园相关</h3>
+                        <p>高校信息化建设、学生个人信息保护等规定</p>
+                    </div>
+                </section>
+
+                <section class="law-list">
+                    <div class="section-header">
+                        <h2 class="section-title">最新法律法规</h2>
+                        <a href="#" class="view-all">查看全部 ></a>
+                    </div>
+    
+                    <div class="law-items-container">
+                        <div class="law-item">
+                            <div class="law-meta">
+                                <span class="category-badge">国家法律</span>
+                                <span class="date">2025-06-01</span>
+                            </div>
+                            <h3><a href="#">《个人信息保护法》2025年修订版全文</a></h3>
+                            <p class="law-excerpt">针对AI时代个人信息保护的新挑战，新增了算法透明度要求、自动化决策限制等条款...</p>
+                            <div class="law-footer">
+                                <span class="read-time">阅读时间 5分钟</span>
+                                <a href="#" class="read-more">阅读全文 →</a>
+                            </div>
+                        </div>
+        
+                        <div class="law-item">
+                            <div class="law-meta">
+                                <span class="category-badge">行政法规</span>
+                                <span class="date">2025-05-15</span>
+                            </div>
+                            <h3><a href="#">《生成式人工智能服务管理办法》实施细则</a></h3>
+                            <p class="law-excerpt">网信办联合七部门发布，明确了AI服务提供者的安全评估义务和内容审核责任...</p>
+                            <div class="law-footer">
+                                <span class="read-time">阅读时间 4分钟</span>
+                                <a href="#" class="read-more">阅读全文 →</a>
+                            </div>
+                        </div>
+        
+                        <div class="law-item">
+                            <div class="law-meta">
+                                <span class="category-badge">校园相关</span>
+                                <span class="date">2025-04-20</span>
+                            </div>
+                            <h3><a href="#">《高校学生个人信息保护指南》教育部发布</a></h3>
+                            <p class="law-excerpt">规范高校对学生个人信息的收集、使用和保护，特别强调科研数据管理...</p>
+                            <div class="law-footer">
+                                <span class="read-time">阅读时间 3分钟</span>
+                                <a href="#" class="read-more">阅读全文 →</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">平台公告</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#">法律库新增2025年最新法规解读</a></li>
+                        <li><a href="#">大学生信息安全法律知识竞赛报名开始</a></li>
+                        <li><a href="#">校园法律咨询服务时间调整通知</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">资源推荐</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#">《网络安全法》学习手册(学生版)</a></li>
+                        <li><a href="#">个人信息保护典型案例解析</a></li>
+                        <li><a href="#">校园网络安全建设指南</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">快速入口</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#">法律咨询</a></li>
+                        <li><a href="#">法规解读</a></li>
+                        <li><a href="#">案例库</a></li>
+                        <li><a href="#">法律知识测试</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <div class="links-column">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">公司简介</a></li>
+                        <li><a href="#">团队介绍</a></li>
+                        <li><a href="#">发展历程</a></li>
+                    </ul>
+                </div>
+                <div class="links-column">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li><a href="#">联系方式</a></li>
+                        <li><a href="#">加入我们</a></li>
+                        <li><a href="#">合作伙伴</a></li>
+                    </ul>
+                </div>
+                <div class="links-column">
+                    <h4>法律信息</h4>
+                    <ul>
+                        <li><a href="#">用户协议</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>安慧云 @2025 <a href="#">ICP备********号</a></p>
+            </div>
+        </div>
+    </footer> -->
+</body>
+</html>

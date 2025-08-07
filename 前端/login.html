@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- <style>
+    body{
+      margin: 0;
+      background: linear-gradient(135deg, #f2f5f8 0%, #5199e2 100%);
+    }
+  </style> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>安慧云 - 登录/注册</title>
+  <link rel="stylesheet" href="./css/login.css" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   <!-- <div class="header">
+        <div class="logo">
+            <img src="./image/logo.jpg" alt="安慧云logo">
+            <span>安慧云</span>
+        </div>
+        <div class="nav">
+            <a href="index.html">首页</a>
+            <a href="./science.html">科普</a>
+            <a href="law.html">法律库</a>
+            <a href="assessment-tool.html">评估工具</a>
+            <a href="#" id="log">登录/注册</a>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="搜索">
+            <a class="search-button">
+                <i class="fa fa-search"></i>
+            </a>
+        </div>
+    </div> -->
+
+  <main class="login-container">
+    <div class="login-box">
+      <div class="tab-header">
+        <button class="tab-btn active" onclick="switchTab('login')">登录</button>
+        <button class="tab-btn" onclick="switchTab('register')">注册</button>
+      </div>
+      
+      <form class="form-panel active" id="login-panel">
+        <div class="input-group">
+          <label>账号/邮箱</label>
+          <input type="text" placeholder="请输入账号" required />
+        </div>
+        <div class="input-group">
+          <label>密码</label>
+          <input type="password" placeholder="请输入密码" required />
+        </div>
+        <div class="input-group flex">
+          <a href="javascript:alert('暂未开放')" class="forgot">忘记密码？</a >
+        </div>
+        <button type="submit" class="btn-primary">立即登录</button>
+      </form>
+
+      <form class="form-panel" id="register-panel">
+        <div class="input-group">
+          <label>邮箱</label>
+          <input type="email" placeholder="请输入邮箱" required />
+        </div>
+        <div class="input-group">
+          <label>设置密码</label>
+          <input type="password" placeholder="6-20位字符" required />
+        </div>
+        <div class="input-group">
+          <label>确认密码</label>
+          <input type="password" placeholder="再次输入密码" required />
+        </div>
+        <button type="submit" class="btn-primary">立即注册</button>
+      </form>
+    </div>
+  </main>
+<!-- 
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 安慧云 网络安全平台 | 隐私政策 | 服务条款</p >
+    </div>
+  </footer> -->
+
+  <script>
+    function switchTab(tab) {
+      // 直接操作DOM，无需等待
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+      // 其他逻辑...
+    }
+  </script>
+
+  <script>
+    function switchTab(tab) {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.form-panel');
+      
+      tabs.forEach(btn => btn.classList.remove('active'));
+      panels.forEach(panel => panel.classList.remove('active'));
+      
+      document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+      document.getElementById(`${tab}-panel`).classList.add('active');
+    }
+  </script>
+</body>
+</html>

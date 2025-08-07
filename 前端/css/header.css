@@ -1,0 +1,132 @@
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            white-space: nowrap;
+            align-items: center;
+            margin-right: 40px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        #log {
+            background-color: #1f78d7;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .search-button {
+            background: none;
+            /* border: 1px solid #ddd; */
+            cursor: pointer;
+            padding: 0px;
+            margin: 0;
+        }
+
+        .search-button:hover {
+            background-color: #f0f0f0;
+            border-radius: 0;
+        }
+
+        .nav {
+            display: flex;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .nav a {
+            margin-right: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            color:black;
+        }
+
+        .nav a:hover {
+            color: #8f4797;
+        }
+
+        /* 弹窗遮罩层 */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .popup-container {
+            height: 55%;
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            z-index: 10;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        } 
+        
+        .close-btn:hover {
+            color: #ff0000;
+            background-color: rgba(0,0,0,0.05);
+        }
+        
+        /* 登录页面容器 */
+        #login-content {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .search {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .search input {
+            height: 25px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }

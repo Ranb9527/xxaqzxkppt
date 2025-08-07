@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/assessment-tool.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/header.css">
+  <title>安慧云 - 评估工具</title>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="./image/logo.jpg" alt="安慧云logo">
+            <span>安慧云</span>
+        </div>
+        <div class="nav">
+            <a href="./index.html">首页</a>
+            <a href="science.html">科普</a>
+            <a href="law.html">法律库</a>
+            <a href="#" style="color: rgb(59, 59, 197);"><b>评估工具</b></a>
+            <a href="./login.html" id="log">登录/注册</a>
+        </div>
+        <!-- 弹窗结构 -->
+    <div class="popup-overlay" id="login-popup">
+        <div class="popup-container">
+            <button class="close-btn">&times;</button>
+            <!-- 用于加载login.html内容的iframe -->
+            <iframe id="login-content" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const loginLink = document.getElementById('log');
+        const popupOverlay = document.getElementById('login-popup');
+        const closeBtn = document.querySelector('.close-btn');
+        const loginFrame = document.getElementById('login-content');
+        
+        // 点击登录/注册链接
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault(); // 阻止默认跳转
+            // 设置iframe的src为登录页面
+            loginFrame.src = this.getAttribute('href');
+            // 显示弹窗
+            popupOverlay.style.display = 'flex';
+            // 禁止背景滚动
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // 关闭按钮
+        closeBtn.addEventListener('click', closePopup);
+        
+        // 点击遮罩层关闭弹窗
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popupOverlay.style.display === 'flex') {
+                closePopup();
+            }
+        });
+        
+        // 关闭弹窗的函数
+        function closePopup() {
+            popupOverlay.style.display = 'none';
+            // 清空iframe内容，防止再次打开显示旧内容
+            loginFrame.src = '';
+            // 恢复背景滚动
+            document.body.style.overflow = '';
+        }
+    </script>
+        <div class="search">
+            <input type="text" placeholder="搜索">
+            <a class="search-button">
+                <i class="fa fa-search"></i>
+            </a>
+        </div>
+    </div>
+
+ 
+  <main class="container">
+    <section class="intro-section">
+      <h1 class="main-title">评估工具</h1>
+      <p class="intro-desc">
+        基于AI语义分析与全球诈骗邮件特征库，精准识别钓鱼邮件、虚假中奖、冒充公检法等诈骗类型。通过多维度检测（发件人真实性、链接安全性、内容逻辑异常度），为个人和企业提供风险评估报告，降低邮件诈骗导致的财产损失。
+      </p >
+    </section>
+
+    <section class="features-section">
+      <h2 class="section-title">核心识别能力</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>文本语义分析</h3>
+          <p>通过NLP技术解析邮件内容，识别威胁性话术（如"账户冻结"、"紧急转账"）、逻辑矛盾点，匹配诈骗话术模板库</p >
+        </div>
+        <div class="feature-card">
+          <h3>发件人溯源核查</h3>
+          <p>验证发件人邮箱真实性，检测伪造域名（如模仿银行/企业邮箱的相似域名）、IP地址归属地异常等风险</p >
+        </div>
+        <div class="feature-card">
+          <h3>链接与附件检测</h3>
+          <p>扫描邮件内链接是否指向钓鱼网站，分析附件是否含恶意程序，对接病毒库实时更新风险数据</p >
+        </div>
+        <div class="feature-card">
+          <h3>风险等级评估</h3>
+          <p>综合多维度检测结果，输出0-100分风险值（低/中/高风险），附详细风险点说明与处理建议</p >
+        </div>
+      </div>
+    </section>
+
+    <section class="usage-section">
+      <h2 class="section-title">使用流程</h2>
+      <div class="steps">
+        <div class="step-item">
+          <span class="step-number">1</span>
+          <p class="step-text">上传邮件内容（支持文本粘贴或邮件文件导入）</p >
+        </div>
+        <div class="step-item">
+          <span class="step-number">2</span>
+          <p class="step-text">系统自动进行多维度风险检测（耗时约10秒）</p >
+        </div>
+        <div class="step-item">
+          <span class="step-number">3</span>
+          <p class="step-text">获取评估报告，查看风险点与处理建议</p >
+        </div>
+      </div>
+
+      <div class="action-area">
+        <button class="start-btn" onclick="showUploadTip()">立即开始评估</button>
+        <p class="tip-text">支持格式：文本内容、.eml邮件文件、.txt导出文件</p >
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 安慧云 诈骗防护平台 | 隐私政策 | 服务条款</p >
+      <p>举报诈骗线索：service@anhuiyun.com</p >
+    </div>
+  </footer>
+
+
+  <script>
+    function showUploadTip() {
+      alert('即将打开评估窗口，请准备好邮件内容或文件进行上传~');
+    }
+  </script>
+</body>
+</html>
